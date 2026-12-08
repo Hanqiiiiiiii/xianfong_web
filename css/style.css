@@ -1,52 +1,290 @@
 
+/* ========================================
+   1. GLOBAL SETTINGS
+======================================== */
+
 * {
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    color: #333;
-    background-color: #f5f5f5;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 113px;
 }
 
-header {
-    background-color: #12304a;
-    color: white;
-    padding: 25px;
-    text-align: center;
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
 }
+
+
+/* ========================================
+   2. NAVIGATION BAR
+======================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px 4% 24px 6%;
+
+    transition: background 0.25s;
+}
+
+/* Navigation background after scrolling */
+
+.navbar.scrolled {
+    background: #101318;
+}
+
+
+/* ========================================
+   3. COMPANY LOGO
+======================================== */
+
+.logo img {
+    width: 95px;
+    height: 65px;
+
+    object-fit: contain;
+    display: block;
+}
+
+
+/* ========================================
+   4. NAVIGATION MENU
+======================================== */
 
 nav {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: clamp(20px, 3vw, 52px);
 }
 
 nav a {
     color: white;
     text-decoration: none;
+
+    font-size: clamp(15px, 1.5vw, 23px);
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
-nav a:hover {
-    color: orange;
+nav a:hover,
+nav a:focus-visible {
+    color: #ff6565;
 }
 
-section {
-    padding: 50px 10%;
+.menu-toggle {
+    display: none;
 }
 
-#home {
-    background-color: #245678;
+
+/* ========================================
+   5. HOME PAGE BACKGROUND IMAGE
+======================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 620px;
+    aspect-ratio: 16 / 9;
+
+    background-color: #101318;
+    background-image: url("assets/hero.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
     color: white;
-    text-align: center;
-    padding: 100px 20px;
 }
 
-footer {
-    background-color: #12304a;
+
+/* ========================================
+   6. DARK BACKGROUND OVERLAY
+======================================== */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.42),
+        rgba(0, 0, 0, 0.06)
+    );
+
+    z-index: -1;
+}
+
+
+/* ========================================
+   7. COMPANY NAME AND REGISTRATION NUMBER
+======================================== */
+
+.hero-content {
+    padding: clamp(145px, 10vw, 180px) 4% 70px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.7vw, 88px);
+    font-weight: 800;
+    line-height: 1.22;
+
+    margin: 0 0 5px;
+}
+
+.hero p {
+    font-size: clamp(16px, 1.65vw, 25px);
+    font-weight: 700;
+
+    margin: 0 0 24px;
+}
+
+
+/* ========================================
+   8. GET STARTED BUTTON
+======================================== */
+
+.get-started {
+    display: inline-block;
+
+    padding: 13px 46px;
+
+    background: #555555;
     color: white;
+
+    border-radius: 50px;
+
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.get-started:hover {
+    background: #b71f32;
+}
+
+
+/* ========================================
+   9. ABOUT US AND OTHER SECTIONS
+======================================== */
+
+.section {
+    padding: 44px 7.7% 60px;
+}
+
+.section h2 {
     text-align: center;
-    padding: 20px;
+
+    font-size: clamp(28px, 2.7vw, 40px);
+
+    margin: 0 0 36px;
+}
+
+.section p {
+    font-size: clamp(16px, 1.35vw, 21px);
+    line-height: 1.5;
+    letter-spacing: 0.6px;
+}
+
+
+/* Temporary sections */
+
+.pending {
+    min-height: 240px;
+    text-align: center;
+    border-top: 1px solid #eeeeee;
+}
+
+
+/* ========================================
+   10. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 12px 5%;
+    }
+
+    .logo img {
+        width: 70px;
+        height: 52px;
+    }
+
+    .menu-toggle {
+        display: block;
+
+        color: white;
+        background: transparent;
+
+        border: none;
+        font-size: 28px;
+
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        background: #101318;
+
+        padding: 24px;
+
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        aspect-ratio: auto;
+        min-height: 620px;
+
+        background-position: 65% center;
+    }
+
+    .hero-content {
+        padding: 160px 5% 70px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 7vw, 55px);
+    }
+
+    .hero-overlay {
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+}
+
+
+/* Accessibility settings */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
 }
