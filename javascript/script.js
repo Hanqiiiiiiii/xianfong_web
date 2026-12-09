@@ -453,3 +453,13 @@ document.querySelectorAll(".machine-card").forEach((card) => {
     startAutoSlide();
 
 });
+
+/* =========================================
+   AUTOMATIC COPYRIGHT YEAR
+========================================= */
+
+const copyrightYear = document.getElementById("copyright-year");
+
+if (copyrightYear) {
+    copyrightYear.textContent = new Date().getFullYear();
+}
