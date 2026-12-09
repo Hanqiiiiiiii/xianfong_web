@@ -291,3 +291,191 @@ nav a:focus-visible {
     }
 
 }
+
+
+/* ========================================
+   11. ABOUT US SECTION
+======================================== */
+
+.about {
+    background-color: #ffffff;
+    padding: 45px 7.7% 55px;
+}
+
+.about-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* About Us Heading */
+
+.about h2 {
+    text-align: center;
+    font-size: clamp(28px, 2.7vw, 40px);
+    font-weight: 800;
+
+    color: #000000;
+
+    margin: 0 0 40px;
+}
+
+
+/* Company Introduction */
+
+.about-description p {
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+
+    color: #111111;
+
+    margin: 0 0 24px;
+}
+
+
+/* ========================================
+   12. VISION AND MISSION
+======================================== */
+
+.vision-mission {
+    display: flex;
+    flex-direction: column;
+
+    gap: 65px;
+
+    width: 92%;
+    margin: 60px auto 0;
+}
+
+
+/* Vision and Mission Grey Box */
+
+.vm-card {
+    position: relative;
+
+    background-color: #ededed;
+
+    border-radius: 20px;
+
+    padding: 32px 40px 24px;
+}
+
+
+/* Vision and Mission Heading */
+
+.vm-heading {
+    position: absolute;
+
+    top: -22px;
+    left: 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.vm-heading h3 {
+    font-size: 32px;
+    font-weight: 800;
+
+    color: #000000;
+
+    margin: 0;
+}
+
+
+/* Vision and Mission Icons */
+
+.vm-heading i {
+    font-size: 36px;
+    color: #000000;
+}
+
+
+/* Vision Description */
+
+.vm-card p {
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+
+    margin: 0;
+}
+
+
+/* Mission List */
+
+.vm-card ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.vm-card li {
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+
+    margin-bottom: 4px;
+}
+
+.vm-card li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   13. ABOUT US MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 800px) {
+
+    .about {
+        padding: 40px 5% 45px;
+    }
+
+    .about h2 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .about-description p {
+        font-size: 16px;
+        line-height: 1.6;
+        letter-spacing: 0.3px;
+    }
+
+    .vision-mission {
+        width: 100%;
+        gap: 50px;
+        margin-top: 45px;
+    }
+
+    .vm-card {
+        padding: 30px 22px 22px;
+        border-radius: 15px;
+    }
+
+    .vm-heading {
+        top: -18px;
+        left: 12px;
+    }
+
+    .vm-heading h3 {
+        font-size: 26px;
+    }
+
+    .vm-heading i {
+        font-size: 28px;
+    }
+
+    .vm-card p,
+    .vm-card li {
+        font-size: 16px;
+        line-height: 1.6;
+        letter-spacing: 0.3px;
+    }
+
+}
+
