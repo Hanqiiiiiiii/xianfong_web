@@ -43,7 +43,10 @@ body {
 /* Navigation background after scrolling */
 
 .navbar.scrolled {
-    background: #101318;
+    background: rgba(16, 19, 24, 0.75);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 
@@ -100,7 +103,7 @@ nav a:focus-visible {
     aspect-ratio: 16 / 9;
 
     background-color: #101318;
-    background-image: url("assets/hero.webp");
+    background-image: url("../image/background.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
